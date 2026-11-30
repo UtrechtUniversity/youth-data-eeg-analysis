@@ -1,0 +1,10 @@
+[project]
+name = "eeg-pipeline-docs"
+version = "0.1.0"
+description = "Documentation site of the YOUth EEG connectivity pipeline"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "zensical>=0.0.33",
+    "mkdocstrings-matlab>=2.1.0",
+]

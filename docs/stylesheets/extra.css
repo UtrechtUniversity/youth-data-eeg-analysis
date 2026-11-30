@@ -1,0 +1,27 @@
+/* Keep three-card grids on a single row when there is room. */
+@media screen and (min-width: 60em) {
+  .md-typeset .grid.cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Let tables use the full width of the content column. The theme's JS wraps
+   each table in .md-typeset__table, which is inline-block by default. */
+.md-typeset__table {
+  display: block;
+  width: 100%;
+}
+.md-typeset__table > table:not([class]) {
+  display: table;
+  width: 100%;
+}
+
+/* Centre diagrams that are narrower than the content column. Mermaid sets a
+   max-width on the SVG, so it otherwise sits against the left edge. */
+.md-typeset .mermaid {
+  display: flex;
+  justify-content: center;
+}
+.md-typeset .mermaid svg {
+  margin-inline: auto;
+}

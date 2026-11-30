@@ -1,0 +1,60 @@
+name: Documentation
+
+# TODO: once feat/cleanup is merged, change the code branch below (two places)
+# from feat/cleanup to development (and later main).
+# Builds the site and publishes it on GitHub Pages.
+# Runs when the docs branch is pushed, and can be started by hand
+# (Actions tab > Documentation > Run workflow), e.g. after the code changed.
+on:
+  push:
+    branches: [docs]
+  workflow_dispatch:
+    inputs:
+      code_ref:
+        description: Branch (or tag) of the pipeline code the function reference is built from
+        default: feat/cleanup
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # the docs branch: site configuration and pages
+      - uses: actions/checkout@v6
+
+      # the pipeline code, only read for the docstrings of the reference pages
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.code_ref || 'feat/cleanup' }}
+          path: code
+          # only the .m files are needed, not the (large) FieldTrip copy
+          sparse-checkout: functions
+
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run python scripts/gen_callstack.py code docs/reference/call-stack.md
+      - run: uv run zensical build --clean
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

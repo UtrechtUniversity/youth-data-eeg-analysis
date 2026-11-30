@@ -1,0 +1,11 @@
+# build output and caches
+/site/
+/.cache/
+/.venv/
+
+# the pipeline code that the reference pages are generated from
+# (a checkout or symlink of the code branch, see README.md)
+/code
+
+# generated from the code by scripts/gen_callstack.py
+/docs/reference/call-stack.md
