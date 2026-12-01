@@ -14,7 +14,7 @@ flowchart TD
     A([Clean data<br/>from preprocessing]) --> B
     B["<b>1. Cut into epochs</b><br/>3s long with<br/>1s sliding window"] --> C
     C["<b>2. Measure artefacts</b><br/>in every epoch"] --> D
-    D["<b>3. Remove noisy epochs</b>"] --> E
+    D["<b>3. Remove epochs</b><br/>missing samples;<br/>noisy ones"] --> E
     E["<b>4. Power spectrum</b><br/>per epoch, 1–35 Hz"] --> F
     F["<b>5. Power per band and region</b><br/>per epoch, per condition, overall"] --> G
     G([power_summary.csv])
@@ -28,14 +28,16 @@ The clean data is cut into **epochs of 3 seconds**. Consecutive epochs
 **overlap by two thirds**, so a new epoch starts every second. The overlap
 makes use of as much of the clean data as possible.
 
-### 2–3. Measure artefacts and remove noisy epochs
+### 2–3. Measure artefacts and remove epochs
 
 The artefact measures from [preprocessing](preprocessing.md) are calculated
-again, this time for each 3-second epoch. An epoch in which any channel
-exceeds a limit is discarded. The limits are the same as in preprocessing;
-keep them in sync if you change them. You can switch the removal off
-(`cleanEpochs = 'no'`) or require a minimum number of clean epochs per
-session (`minEpochs`).
+again, this time for each 3-second epoch, and saved. Epochs with missing
+samples (for example where a gap between two stitched files lies) are always
+left out. By default no further epochs are removed. If you switch on
+`cleanEpochs = 'yes'`, an epoch in which any channel exceeds a limit is
+discarded as well. The limits are the same as in preprocessing; we recommend that
+you keep them in sync if you change them. You can also require a minimum number of clean
+epochs per session (`minEpochs`).
 
 ### 4. Power spectrum
 
@@ -103,7 +105,7 @@ A `Global` region with all channels is always added.
 |---|---|---|
 | `OPTIONS.EPOCH.triallength` | 3 | Epoch length (s) |
 | `OPTIONS.EPOCH.overlap` | 2/3 | Overlap between epochs |
-| `OPTIONS.CLEANEPOCHS.cleanEpochs` | `'yes'` | Remove noisy epochs |
+| `OPTIONS.CLEANEPOCHS.cleanEpochs` | `'no'` | Remove noisy epochs |
 | `OPTIONS.FREQUENCY.foi` | 1:35 | Frequencies to calculate (Hz) |
 | `OPTIONS.ROIPOWER.ROI` | see above | Regions of interest |
 | `OPTIONS.ROIPOWER.freqBands` | see above | Frequency bands |

@@ -40,8 +40,8 @@ how much data they have left. Among its columns:
 | `flaggedChannels`, `flatChannels`, `noisyChannels` | Channels flagged (either noisy or flat) |
 | `interpolatedChannels` | Channels replaced by interpolation |
 | `nEpochsArtefact`, `nCleanEpochsArtefact` | Epochs before and after removing artefacts in preprocessing |
-| `nEpochsPower`, `nCleanEpochsPower` | Epochs before and after removing artefacts for power |
-| `nEpochsPLI`, `nCleanEpochsPLI` | Epochs before and after removing artefacts for connectivity |
+| `nEpochsPower`, `nCleanEpochsPower` | Epochs before and after removing epochs for power (artefact removal is off by default) |
+| `nEpochsPLI`, `nCleanEpochsPLI` | Epochs before and after removing epochs for connectivity (artefact removal is off by default) |
 | `refElec`, `refMethod` | The reference that was used |
 
 A cell is empty (text) or `NaN` (number) if the session did not reach the step

@@ -9,3 +9,5 @@
 
 # generated from the code by scripts/gen_callstack.py
 /docs/reference/call-stack.md
+__pycache__/
+*.pyc

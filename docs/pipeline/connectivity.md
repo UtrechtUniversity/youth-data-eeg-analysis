@@ -75,7 +75,7 @@ power and connectivity results can be compared.
 | `OPTIONS.PLICONNECTIVITY.freqBands` | see above | Frequency bands |
 | `OPTIONS.PLICONNECTIVITY.triallength` | 3 | Epoch length (s) |
 | `OPTIONS.PLICONNECTIVITY.overlap` | 2/3 | Overlap between epochs |
-| `OPTIONS.PLICONNECTIVITY.cleanEpochs` | `'no'` | Remove noisy epochs (off by default, unlike for the power estimates) |
+| `OPTIONS.PLICONNECTIVITY.cleanEpochs` | `'no'` | Remove noisy epochs (off by default, as for the power estimates) |
 | `OPTIONS.PLICONNECTIVITY.lims` | see [Preprocessing](preprocessing.md) | Artefact limits for epochs |
 | `OPTIONS.PLICONNECTIVITY.minEpochs` | none | Minimum number of clean epochs |
 | `OPTIONS.PLICONNECTIVITY.overwrite` | `'no'` | Recalculate an existing PLI file |

@@ -84,7 +84,7 @@ their comments.
 | Setting | Default | What it does |
 |---|---|---|
 | `OPTIONS.EPOCH.triallength` / `overlap` | 3 s / 2/3 | Epoch length and overlap |
-| `OPTIONS.CLEANEPOCHS.cleanEpochs` | `'yes'` | Remove noisy epochs |
+| `OPTIONS.CLEANEPOCHS.cleanEpochs` | `'no'` | Remove noisy epochs |
 | `OPTIONS.CLEANEPOCHS.minEpochs` | none | Minimum required number of clean epochs per session |
 | `OPTIONS.FREQUENCY.foi` | 1:35 | Frequencies calculated (Hz) |
 | `OPTIONS.ROIPOWER.freqBands` | see [Power](pipeline/power.md) | Frequency bands |
@@ -96,7 +96,7 @@ their comments.
 | Setting | Default | What it does |
 |---|---|---|
 | `OPTIONS.PLICONNECTIVITY.freqBands` | see [Connectivity](pipeline/connectivity.md) | Frequency bands |
-| `OPTIONS.PLICONNECTIVITY.cleanEpochs` | `'no'` | Remove noisy epochs (off by default, unlike for the power estimates) |
+| `OPTIONS.PLICONNECTIVITY.cleanEpochs` | `'no'` | Remove noisy epochs (off by default, as for the power estimates) |
 | `OPTIONS.<METRIC>.conditions` | `[129 139]` | Trigger codes reported separately |
 | `OPTIONS.<METRIC>.computeGlobal` / `computeROI` | `'yes'` | Whole network and/or per region |
 

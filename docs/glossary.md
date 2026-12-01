@@ -28,7 +28,7 @@ One electrode and its signal.
 
 ## Clean epoch
 
-An epoch in which no channel exceeds an artefact limit.
+An epoch that is kept for analysis. In preprocessing this means no channel exceeds an artefact limit. In the power and connectivity steps it means no missing samples, and also no channel above an artefact limit if `cleanEpochs` is `'yes'` (off by default).
 
 ## Condition
 
