@@ -63,7 +63,7 @@ function [artefactdef] = createArtefactStruct(cfg, data)
 
 inputName       = ft_getopt(cfg, 'inputName');
 outputName      = ft_getopt(cfg, 'outputName');
-saveToDisk        = ft_getopt(cfg, 'saveData');
+saveToDisk      = ft_getopt(cfg, 'saveData');
 currSubject     = ft_getopt(cfg, 'currSubject');
 pathsFcn        = ft_getopt(cfg, 'pathsFcn');
 cutintrials     = ft_getopt(cfg, 'cutintrials', 'no');

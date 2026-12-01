@@ -64,7 +64,7 @@ function data = appendFieldtripData(cfg, dataOld)
 %% get options
 currSubject = ft_getopt(cfg, 'currSubject');
 inputName   = ft_getopt(cfg, 'inputName');
-saveToDisk    = ft_getopt(cfg, 'saveData');
+saveToDisk  = ft_getopt(cfg, 'saveData');
 outputName  = ft_getopt(cfg, 'outputName');
 pathsFcn    = ft_getopt(cfg, 'pathsFcn', 'setPaths');
 overwrite   = ft_getopt(cfg, 'overwrite', 'no');

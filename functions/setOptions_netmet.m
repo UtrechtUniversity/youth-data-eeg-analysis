@@ -56,8 +56,11 @@ freqBands.total       = [1 35];  % Hz
 
 % Artefact limits for the epochs. The epochs are cut like the epochs of the
 % power step (same length and overlap, from the same clean data) and checked
-% against the same limits as in setOptionsPower.m: an epoch that exceeds any
-% limit is discarded for all frequency bands. We suggest to keep them in sync.
+% against the same limits as in setOptionsPower.m when cleanEpochs is 'yes': an
+% epoch that exceeds any limit is discarded for all frequency bands. We suggest
+% to keep them in sync. With the default cleanEpochs = 'no' the limits are not
+% used and only epochs with missing samples are discarded.
+
 epochLims = struct;
 epochLims.abs      = 250;   % [ number ]: largest allowed absolute amplitude (uV)
 epochLims.flatline = 0.1;   % [ number ]: flat-signal measure (1 ./ SD.^2); higher = flatter
@@ -72,7 +75,7 @@ OPTIONS.PLICONNECTIVITY.overwrite      = 'no';                                 %
 OPTIONS.PLICONNECTIVITY.freqBands      = freqBands;                            % struct: Frequency bands in Hz (defined above)
 OPTIONS.PLICONNECTIVITY.triallength    = OPTIONS.triallength;                  % [ number ]: Length (seconds) of the epochs the connectivity is calculated on (as in setOptionsPower.m)
 OPTIONS.PLICONNECTIVITY.overlap        = 2/3;                                  % [ number ]: Overlap between consecutive epochs as a fraction (0-1); 2/3 of 3 s epochs = a new epoch every 1 s (as in setOptionsPower.m); 0 = no overlap
-OPTIONS.PLICONNECTIVITY.cleanEpochs    = 'no';                                 % 'string': Remove the noisy epochs, those with an artefact measure above a limit in epochLims: 'yes' or 'no' ('no' keeps every epoch)
+OPTIONS.PLICONNECTIVITY.cleanEpochs    = 'no';                                 % 'string': Remove the noisy epochs, those with an artefact measure above a limit in epochLims: 'yes' or 'no' ('no' keeps every epoch, except those with missing samples)
 OPTIONS.PLICONNECTIVITY.lims           = epochLims;                            % struct: Thresholds above which an epoch is discarded (defined above)
 OPTIONS.PLICONNECTIVITY.minEpochs      = [];                                   % [ number ]: Minimum number of clean epochs a subject needs; a subject with fewer is removed. [] = no minimum (a subject is then only removed when no clean epoch is left)
 OPTIONS.PLICONNECTIVITY.ntrials        = 'all';                                % 'string': Number of epochs to use per subject; 'all' = every epoch

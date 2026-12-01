@@ -49,16 +49,16 @@ OPTIONS.ARTFCTEPOCH.overwrite    = 'yes';                                      %
 OPTIONS.ARTFCTEPOCH.analyses     = {'kurtosis','variance', 'flatline', 'abs'}; % { cell }: Artefact measures: kurtosis, variance, flatline (flat signal), abs (largest absolute amplitude), or 'all'
 
 %% Remove artefact-contaminated epochs
-% Removes the epochs with artefacts: an epoch that exceeds any of the
-% thresholds below is discarded. These thresholds are intentionally the same
-% as in the clean-data step of setOptionsPreproc.m (same rejection criteria, now
-% applied to each 3 s epoch). We suggest to keep them in sync. The
-% connectivity step (setOptionsNetmet.m) checks its epochs against the same
-% limits.
-%
-% Two optional settings below: cleanEpochs = 'no' keeps every epoch (the
-% artefact values of the step above are still calculated and saved), and
-% minEpochs removes a subject that has fewer clean epochs than that number.
+% By default (cleanEpochs = 'no') every epoch is kept, apart from the epochs
+% with missing samples (e.g. across a gap between stitched raw files), which
+% are always removed; the artefact values of the step above are still
+% calculated and saved. With cleanEpochs = 'yes', an epoch that exceeds any of
+% the thresholds below is discarded. These thresholds are intentionally the
+% same as in the clean-data step of setOptionsPreproc.m (same rejection
+% criteria, now applied to each 3 s epoch). We suggest to keep them in sync.
+% The connectivity step (setOptionsNetmet.m) uses the same limits when its
+% cleanEpochs is 'yes'.
+
 epochLims = struct;
 epochLims.abs      = 250;   % [ number ]: largest allowed absolute amplitude (uV)
 epochLims.flatline = 0.1;   % [ number ]: flat-signal measure (1 ./ SD.^2); higher = flatter
@@ -71,7 +71,7 @@ OPTIONS.CLEANEPOCHS.inputName      = 'EPOCHS';            % 'string': Saved epoc
 OPTIONS.CLEANEPOCHS.artefactData   = 'ARTFCTEPOCHS';      % 'string': Saved artefact values to use (from the artefact step above)
 OPTIONS.CLEANEPOCHS.outputName     = 'CLEANEPOCHS';       % 'string': Name the clean epochs are saved under
 OPTIONS.CLEANEPOCHS.saveData       = OPTIONS.saveData;    % 'string': Save the result of this step in the subject's folder: 'yes' or 'no'
-OPTIONS.CLEANEPOCHS.cleanEpochs    = 'yes';               % 'string': Remove the noisy epochs, those with an artefact measure above a limit below: 'yes' or 'no' ('no' keeps every epoch and the limits are not used)
+OPTIONS.CLEANEPOCHS.cleanEpochs    = 'no';                % 'string': Remove the noisy epochs, those with an artefact measure above a limit below: 'yes' or 'no' ('no' keeps every epoch, except those with missing samples, and the limits are not used)
 OPTIONS.CLEANEPOCHS.lims           = epochLims;           % struct: Thresholds above which an epoch is discarded (see above)
 OPTIONS.CLEANEPOCHS.minEpochs      = [];                  % [ number ]: Minimum number of clean epochs a subject needs; a subject with fewer is removed. [] = no minimum (a subject is then only removed when no clean epoch is left)
 OPTIONS.CLEANEPOCHS.stage          = 'power';             % 'string': Pipeline stage of this cleaning, so its epoch counts are stored separately from those of the preprocessing stage (normally leave as is)

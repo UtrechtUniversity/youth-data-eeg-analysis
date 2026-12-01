@@ -1,13 +1,15 @@
 function data = cleanData(cfg, data, artefactdef)
 % Removes artefact-ridden trials from a FieldTrip data structure.
 %
-% Trials exceeding any threshold in ``cfg.lims`` are discarded. The number
-% of trials before and after, and the sample indices of the clean trials, are
-% stored in subjectdata. Which fields are used depends on ``cfg.stage``, so
-% the cleaning of the preprocessing stage and that of the power stage do not
-% overwrite each other: ``'artefact'`` writes ``nEpochsArtefact``,
-% ``nCleanEpochsArtefact`` and ``cleanSampleInfo``; ``'power'`` writes
-% ``nEpochsPower``, ``nCleanEpochsPower`` and ``cleanSampleInfoPower``.
+% With ``cfg.cleanEpochs = 'yes'``, trials exceeding any threshold in
+% ``cfg.lims`` are discarded; by default (``'no'``) only trials with missing
+% (NaN) samples are. The number of trials before and after, and the sample
+% indices of the clean trials, are stored in subjectdata. Which fields are
+% used depends on ``cfg.stage``, so the cleaning of the preprocessing stage
+% and that of the power stage do not overwrite each other:
+% ``'artefact'`` writes ``nEpochsArtefact``, ``nCleanEpochsArtefact`` and
+% ``cleanSampleInfo``; ``'power'`` writes ``nEpochsPower``,
+% ``nCleanEpochsPower`` and ``cleanSampleInfoPower``.
 %
 % Args:
 %     cfg.currSubject (str): Subject folder name. Required when no data is
@@ -31,7 +33,7 @@ function data = cleanData(cfg, data, artefactdef)
 %         artefact values are then not needed). Trials with missing (NaN)
 %         samples, such as a trial with a gap between two stitched raw
 %         files has, are removed either way. The trial counts and the
-%         minimum below still apply. Defaults to ``'yes'``.
+%         minimum below still apply. Defaults to ``'no'``.
 %     cfg.minEpochs (int, optional): Minimum number of clean trials a
 %         subject needs. A subject with fewer is removed (see
 %         REMOVINGSUBJECTS) with the reason 'too few clean epochs', and
@@ -98,12 +100,12 @@ currSubject         = ft_getopt(cfg, 'currSubject');
 inputName           = ft_getopt(cfg, 'inputName');
 outputName          = ft_getopt(cfg, 'outputName');
 artefactData        = ft_getopt(cfg, 'artefactData');
-saveToDisk            = ft_getopt(cfg, 'saveData');
+saveToDisk          = ft_getopt(cfg, 'saveData');
 calculateDataloss   = ft_getopt(cfg, 'calculateDataloss', 'no');
 dataLossLabel       = ft_getopt(cfg, 'dataLossLabel', 'dataLoss');
 expectedtrials      = ft_getopt(cfg, 'expectedtrials');
 stage               = ft_getopt(cfg, 'stage', 'artefact');
-cleanEpochs         = ft_getopt(cfg, 'cleanEpochs', 'yes');
+cleanEpochs         = ft_getopt(cfg, 'cleanEpochs', 'no');
 minEpochs           = ft_getopt(cfg, 'minEpochs');
 saveCleanData       = ft_getopt(cfg, 'saveCleanData');
 quiet               = ft_getopt(cfg, 'quiet', 'no');

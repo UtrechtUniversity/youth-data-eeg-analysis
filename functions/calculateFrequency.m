@@ -50,7 +50,7 @@ function freq = calculateFrequency(cfg, data)
 %% get options
 currSubject = ft_getopt(cfg, 'currSubject');
 inputName   = ft_getopt(cfg, 'inputName');
-saveToDisk    = ft_getopt(cfg, 'saveData', 'no');
+saveToDisk  = ft_getopt(cfg, 'saveData', 'no');
 outputName  = ft_getopt(cfg, 'outputName');
 method      = ft_getopt(cfg, 'method', 'mtmfft');
 taper       = ft_getopt(cfg, 'taper', 'hanning');

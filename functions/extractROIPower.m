@@ -117,7 +117,7 @@ defaultBands.total       = [1 35];  % Hz
 %% get options
 currSubject         = ft_getopt(cfg, 'currSubject');
 inputName           = ft_getopt(cfg, 'inputName');
-saveToDisk            = ft_getopt(cfg, 'saveData', 'no');
+saveToDisk          = ft_getopt(cfg, 'saveData', 'no');
 outputName          = ft_getopt(cfg, 'outputName');
 conditions          = ft_getopt(cfg, 'conditions', []);
 conditionLabelsList = ft_getopt(cfg, 'conditionLabels', {});
